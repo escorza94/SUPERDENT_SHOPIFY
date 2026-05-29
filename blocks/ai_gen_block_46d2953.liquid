@@ -1,0 +1,780 @@
+{% doc %}
+  @prompt
+    un tipo landpage de informacion de contacto redes, whatsapp, etc , agrega mas colorres 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-contact-landing-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    padding: {{ block.settings.section_padding }}px 20px;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-contact-landing__container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-contact-landing__header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .ai-contact-landing__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.title_color }};
+    margin: 0 0 16px;
+  }
+
+  .ai-contact-landing__subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subtitle_size }}px;
+    color: {{ block.settings.subtitle_color }};
+    margin: 0;
+  }
+
+  .ai-contact-landing__grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .ai-contact-landing__card-{{ ai_gen_id }} {
+    background-color: {{ block.settings.card_background }};
+    border: {{ block.settings.card_border_width }}px solid {{ block.settings.card_border_color }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ai-contact-landing__card-{{ ai_gen_id }}:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    background-color: {{ block.settings.card_hover_background }};
+  }
+
+  .ai-contact-landing__icon-{{ ai_gen_id }} {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+    margin: 0 auto 16px;
+    background-color: {{ block.settings.icon_background }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+  }
+
+  .ai-contact-landing__card-{{ ai_gen_id }}:hover .ai-contact-landing__icon-{{ ai_gen_id }} {
+    background-color: {{ block.settings.icon_hover_background }};
+  }
+
+  .ai-contact-landing__icon-{{ ai_gen_id }} svg {
+    width: calc({{ block.settings.icon_size }}px * 0.5);
+    height: calc({{ block.settings.icon_size }}px * 0.5);
+    stroke: {{ block.settings.icon_color }};
+    fill: none;
+    transition: stroke 0.3s ease;
+  }
+
+  .ai-contact-landing__card-{{ ai_gen_id }}:hover .ai-contact-landing__icon-{{ ai_gen_id }} svg {
+    stroke: {{ block.settings.icon_hover_color }};
+  }
+
+  .ai-contact-landing__card-title-{{ ai_gen_id }} {
+    font-size: 20px;
+    color: {{ block.settings.card_title_color }};
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+
+  .ai-contact-landing__card-text-{{ ai_gen_id }} {
+    font-size: 14px;
+    color: {{ block.settings.card_text_color }};
+    margin: 0 0 16px;
+    line-height: 1.5;
+  }
+
+  .ai-contact-landing__link-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: {{ block.settings.button_background }};
+    color: {{ block.settings.button_text_color }};
+    text-decoration: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .ai-contact-landing__link-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_background }};
+    color: {{ block.settings.button_hover_text_color }};
+  }
+
+  .ai-contact-landing__social-{{ ai_gen_id }} {
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid {{ block.settings.card_border_color }};
+  }
+
+  .ai-contact-landing__social-title-{{ ai_gen_id }} {
+    font-size: 24px;
+    color: {{ block.settings.social_title_color }};
+    margin: 0 0 24px;
+    font-weight: 600;
+  }
+
+  .ai-contact-landing__social-links-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .ai-contact-landing__social-link-{{ ai_gen_id }} {
+    width: 48px;
+    height: 48px;
+    background-color: {{ block.settings.social_icon_background }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    text-decoration: none;
+  }
+
+  .ai-contact-landing__social-link-{{ ai_gen_id }}:hover {
+    transform: scale(1.1);
+    background-color: {{ block.settings.social_icon_hover_background }};
+  }
+
+  .ai-contact-landing__social-link-{{ ai_gen_id }} svg {
+    width: 24px;
+    height: 24px;
+    fill: {{ block.settings.social_icon_color }};
+    transition: fill 0.3s ease;
+  }
+
+  .ai-contact-landing__social-link-{{ ai_gen_id }}:hover svg {
+    fill: {{ block.settings.social_icon_hover_color }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-contact-landing__grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+    }
+
+    .ai-contact-landing__title-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.title_size }}px * 0.7);
+    }
+
+    .ai-contact-landing__subtitle-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.subtitle_size }}px * 0.9);
+    }
+  }
+{% endstyle %}
+
+<contact-landing-{{ ai_gen_id }} class="ai-contact-landing-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-contact-landing__container-{{ ai_gen_id }}">
+    {% if block.settings.title != blank or block.settings.subtitle != blank %}
+      <div class="ai-contact-landing__header-{{ ai_gen_id }}">
+        {% if block.settings.title != blank %}
+          <h2 class="ai-contact-landing__title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+        {% endif %}
+        {% if block.settings.subtitle != blank %}
+          <p class="ai-contact-landing__subtitle-{{ ai_gen_id }}">{{ block.settings.subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="ai-contact-landing__grid-{{ ai_gen_id }}">
+      {% if block.settings.show_phone %}
+        <div class="ai-contact-landing__card-{{ ai_gen_id }}">
+          <div class="ai-contact-landing__icon-{{ ai_gen_id }}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <h3 class="ai-contact-landing__card-title-{{ ai_gen_id }}">{{ block.settings.phone_title }}</h3>
+          <p class="ai-contact-landing__card-text-{{ ai_gen_id }}">{{ block.settings.phone_text }}</p>
+          {% if block.settings.phone_number != blank %}
+            <a href="tel:{{ block.settings.phone_number }}" class="ai-contact-landing__link-{{ ai_gen_id }}">
+              {{ block.settings.phone_button_text }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.show_whatsapp %}
+        <div class="ai-contact-landing__card-{{ ai_gen_id }}">
+          <div class="ai-contact-landing__icon-{{ ai_gen_id }}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </div>
+          <h3 class="ai-contact-landing__card-title-{{ ai_gen_id }}">{{ block.settings.whatsapp_title }}</h3>
+          <p class="ai-contact-landing__card-text-{{ ai_gen_id }}">{{ block.settings.whatsapp_text }}</p>
+          {% if block.settings.whatsapp_number != blank %}
+            <a href="https://wa.me/{{ block.settings.whatsapp_number }}" target="_blank" rel="noopener" class="ai-contact-landing__link-{{ ai_gen_id }}">
+              {{ block.settings.whatsapp_button_text }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.show_email %}
+        <div class="ai-contact-landing__card-{{ ai_gen_id }}">
+          <div class="ai-contact-landing__icon-{{ ai_gen_id }}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+          <h3 class="ai-contact-landing__card-title-{{ ai_gen_id }}">{{ block.settings.email_title }}</h3>
+          <p class="ai-contact-landing__card-text-{{ ai_gen_id }}">{{ block.settings.email_text }}</p>
+          {% if block.settings.email_address != blank %}
+            <a href="mailto:{{ block.settings.email_address }}" class="ai-contact-landing__link-{{ ai_gen_id }}">
+              {{ block.settings.email_button_text }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.show_location %}
+        <div class="ai-contact-landing__card-{{ ai_gen_id }}">
+          <div class="ai-contact-landing__icon-{{ ai_gen_id }}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <h3 class="ai-contact-landing__card-title-{{ ai_gen_id }}">{{ block.settings.location_title }}</h3>
+          <p class="ai-contact-landing__card-text-{{ ai_gen_id }}">{{ block.settings.location_text }}</p>
+          {% if block.settings.location_link != blank %}
+            <a href="{{ block.settings.location_link }}" target="_blank" rel="noopener" class="ai-contact-landing__link-{{ ai_gen_id }}">
+              {{ block.settings.location_button_text }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if block.settings.show_social %}
+      <div class="ai-contact-landing__social-{{ ai_gen_id }}">
+        <h3 class="ai-contact-landing__social-title-{{ ai_gen_id }}">{{ block.settings.social_title }}</h3>
+        <div class="ai-contact-landing__social-links-{{ ai_gen_id }}">
+          {% if block.settings.facebook_url != blank %}
+            <a href="{{ block.settings.facebook_url }}" target="_blank" rel="noopener" class="ai-contact-landing__social-link-{{ ai_gen_id }}" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          {% endif %}
+
+          {% if block.settings.instagram_url != blank %}
+            <a href="{{ block.settings.instagram_url }}" target="_blank" rel="noopener" class="ai-contact-landing__social-link-{{ ai_gen_id }}" aria-label="Instagram">
+              <img src="https://www.svgrepo.com/show/424911/instagram-logo-facebook-2.svg" alt="Descripción del icono" >
+            </a>
+          {% endif %}
+
+          {% if block.settings.twitter_url != blank %}
+            <a href="{{ block.settings.twitter_url }}" target="_blank" rel="noopener" class="ai-contact-landing__social-link-{{ ai_gen_id }}" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+              </svg>
+            </a>
+          {% endif %}
+
+          {% if block.settings.linkedin_url != blank %}
+            <a href="{{ block.settings.linkedin_url }}" target="_blank" rel="noopener" class="ai-contact-landing__social-link-{{ ai_gen_id }}" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          {% endif %}
+
+          {% if block.settings.youtube_url != blank %}
+            <a href="{{ block.settings.youtube_url }}" target="_blank" rel="noopener" class="ai-contact-landing__social-link-{{ ai_gen_id }}" aria-label="YouTube">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+              </svg>
+            </a>
+          {% endif %}
+
+          {% if block.settings.tiktok_url != blank %}
+            <a href="{{ block.settings.tiktok_url }}" target="_blank" rel="noopener" class="ai-contact-landing__social-link-{{ ai_gen_id }}" aria-label="TikTok">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</contact-landing-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class ContactLanding{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+      }
+    }
+
+    customElements.define('contact-landing-{{ ai_gen_id }}', ContactLanding{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Información de contacto",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Encabezado"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Contáctanos"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Estamos aquí para ayudarte"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Tamaño del título",
+      "min": 20,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "Tamaño del subtítulo",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Teléfono"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Mostrar teléfono",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "phone_title",
+      "label": "Título",
+      "default": "Teléfono"
+    },
+    {
+      "type": "text",
+      "id": "phone_text",
+      "label": "Texto",
+      "default": "Llámanos de lunes a viernes"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Número de teléfono"
+    },
+    {
+      "type": "text",
+      "id": "phone_button_text",
+      "label": "Texto del botón",
+      "default": "Llamar ahora"
+    },
+    {
+      "type": "header",
+      "content": "WhatsApp"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_whatsapp",
+      "label": "Mostrar WhatsApp",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_title",
+      "label": "Título",
+      "default": "WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_text",
+      "label": "Texto",
+      "default": "Chatea con nosotros"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "Número de WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_button_text",
+      "label": "Texto del botón",
+      "default": "Enviar mensaje"
+    },
+    {
+      "type": "header",
+      "content": "Email"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_email",
+      "label": "Mostrar email",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "email_title",
+      "label": "Título",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "email_text",
+      "label": "Texto",
+      "default": "Escríbenos un correo"
+    },
+    {
+      "type": "text",
+      "id": "email_address",
+      "label": "Dirección de email"
+    },
+    {
+      "type": "text",
+      "id": "email_button_text",
+      "label": "Texto del botón",
+      "default": "Enviar email"
+    },
+    {
+      "type": "header",
+      "content": "Ubicación"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_location",
+      "label": "Mostrar ubicación",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "location_title",
+      "label": "Título",
+      "default": "Ubicación"
+    },
+    {
+      "type": "text",
+      "id": "location_text",
+      "label": "Texto",
+      "default": "Visítanos en nuestra tienda"
+    },
+    {
+      "type": "url",
+      "id": "location_link",
+      "label": "Enlace de ubicación"
+    },
+    {
+      "type": "text",
+      "id": "location_button_text",
+      "label": "Texto del botón",
+      "default": "Ver mapa"
+    },
+    {
+      "type": "header",
+      "content": "Redes sociales"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Mostrar redes sociales",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "social_title",
+      "label": "Título",
+      "default": "Síguenos en redes sociales"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "Twitter"
+    },
+    {
+      "type": "url",
+      "id": "linkedin_url",
+      "label": "LinkedIn"
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok"
+    },
+    {
+      "type": "header",
+      "content": "Diseño"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Ancho en escritorio",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Espaciado vertical",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Tamaño de iconos",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Radio de borde de tarjetas",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "card_border_width",
+      "label": "Ancho de borde de tarjetas",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Radio de borde de botones",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Colores generales"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Fondo de sección",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colores de encabezado"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Color del título",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Color del subtítulo",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Colores de tarjetas"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Fondo",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_hover_background",
+      "label": "Fondo al pasar",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Borde",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Título de tarjeta",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Texto de tarjeta",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Colores de iconos"
+    },
+    {
+      "type": "color",
+      "id": "icon_background",
+      "label": "Fondo",
+      "default": "#e8edfa"
+    },
+    {
+      "type": "color",
+      "id": "icon_hover_background",
+      "label": "Fondo al pasar",
+      "default": "#d0daf5"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Color de icono",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "icon_hover_color",
+      "label": "Color de icono al pasar",
+      "default": "#000f9f"
+    },
+    {
+      "type": "header",
+      "content": "Colores de botones"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Fondo",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Texto",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Fondo al pasar",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Texto al pasar",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colores de redes sociales"
+    },
+    {
+      "type": "color",
+      "id": "social_title_color",
+      "label": "Título de sección social",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "social_icon_background",
+      "label": "Fondo de iconos",
+      "default": "#e8edfa"
+    },
+    {
+      "type": "color",
+      "id": "social_icon_hover_background",
+      "label": "Fondo al pasar",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "social_icon_color",
+      "label": "Color de iconos",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "social_icon_hover_color",
+      "label": "Color de iconos al pasar",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Información de contacto"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,236 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "section": {
+      "type": "section",
+      "blocks": {
+        "text_fcM3nf": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_dWXrnm": {
+          "type": "text",
+          "settings": {
+            "text": "{{ closest.page.content }}",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "rte",
+            "font": "var(--font-primary--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "contact_form_jWxXkm": {
+          "type": "contact-form",
+          "settings": {
+            "width": "custom",
+            "custom_width": 100,
+            "width_mobile": "custom",
+            "custom_width_mobile": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "scheme-1",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "submit-button": {
+              "type": "contact-form-submit-button",
+              "static": true,
+              "settings": {
+                "label": "Send",
+                "style_class": "button",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": []
+        }
+      },
+      "block_order": [
+        "text_fcM3nf",
+        "text_dWXrnm",
+        "contact_form_jWxXkm"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "1779127089ba05741b": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_46d2953_Mg4yNA": {
+          "type": "ai_gen_block_46d2953",
+          "settings": {
+            "title": "Contáctanos",
+            "subtitle": "Estamos aquí para ayudarte",
+            "title_size": 48,
+            "subtitle_size": 18,
+            "show_phone": true,
+            "phone_title": "Teléfono",
+            "phone_text": "Llámanos de lunes a viernes",
+            "phone_number": "625 159 9039",
+            "phone_button_text": "Llamar ahora",
+            "show_whatsapp": true,
+            "whatsapp_title": "WhatsApp",
+            "whatsapp_text": "Mandanos whatsapp y tte atendemos al insante",
+            "whatsapp_number": "5216146027756",
+            "whatsapp_button_text": "Enviar mensaje",
+            "show_email": false,
+            "email_title": "Email",
+            "email_text": "Escríbenos un correo",
+            "email_address": "",
+            "email_button_text": "Enviar email",
+            "show_location": true,
+            "location_title": "Ubicación",
+            "location_text": "Visítanos en nuestra tienda",
+            "location_link": "https://l.instagram.com/?u=https%3A%2F%2Fmaps.app.goo.gl%2FgXEoJUwuVenVDrBk7%3Fg_st%3Dipc%26utm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGn0w1VrmyLpybbaNJQf-Ni8_m-ADVN3xVz5vHqWcphpzQyN5R4sKg0IgecbxE_aem_ZSHdw_k-fbQ-AiYbd12lGQ&e=AUCSK7Dskm2jZc33CeyF4oEdmncY5NC4eGgmQuEyIKcfxS3VK-PQBA0WXap9Kfegte_-zpyeBBx7SgdNsib-KBNk5wbSA7N-b5T8Xf_7tcTVrXPx5-kVlIzq1jpm77MAKYKWBD-fqNZLO8-pNc9F32M",
+            "location_button_text": "Ver mapa",
+            "show_social": true,
+            "social_title": "Síguenos en redes sociales",
+            "facebook_url": "",
+            "instagram_url": "https://www.instagram.com/superdent.depositodental/",
+            "twitter_url": "",
+            "linkedin_url": "",
+            "youtube_url": "",
+            "tiktok_url": "",
+            "desktop_width_percent": 100,
+            "section_padding": 60,
+            "icon_size": 60,
+            "card_border_radius": 12,
+            "card_border_width": 1,
+            "button_border_radius": 8,
+            "background_color": "#ffffff",
+            "title_color": "#000000",
+            "subtitle_color": "#666666",
+            "card_background": "#ffffff",
+            "card_hover_background": "#f9f9f9",
+            "card_border_color": "#e6e6e6",
+            "card_title_color": "#000000",
+            "card_text_color": "#666666",
+            "icon_background": "#e8edfa",
+            "icon_hover_background": "#d0daf5",
+            "icon_color": "#000000",
+            "icon_hover_color": "#000f9f",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_hover_background": "#1a1a1a",
+            "button_hover_text_color": "#ffffff",
+            "social_title_color": "#000000",
+            "social_icon_background": "#e8edfa",
+            "social_icon_hover_background": "#000000",
+            "social_icon_color": "#000000",
+            "social_icon_hover_color": "#ffffff"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_46d2953_Mg4yNA"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    }
+  },
+  "order": [
+    "section",
+    "1779127089ba05741b"
+  ]
+}

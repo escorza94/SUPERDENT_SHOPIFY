@@ -1,0 +1,553 @@
+<div class="infinite-products-section color-{{ section.settings.color_scheme }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    
+    {% if section.settings.title != blank %}
+      <div class="section-heading text-{{ section.settings.heading_alignment }}">
+        <h2>{{ section.settings.title | escape }}</h2>
+      </div>
+    {% endif %}
+
+    {%- liquid
+      assign products_per_page = section.settings.products_per_page
+      assign collection = collections[section.settings.collection]
+    -%}
+
+    {% if collection != blank and collection.products_count > 0 %}
+      <div class="infinite-scroll-controls" id="Controls-{{ section.id }}">
+        <div class="search-input-wrapper">
+          <input 
+            type="text" 
+            id="SearchInput-{{ section.id }}" 
+            placeholder="Buscar productos en esta colección..." 
+            autocomplete="off"
+          >
+          <span class="clear-search-btn" id="ClearSearch-{{ section.id }}" style="display:none;">&times;</span>
+        </div>
+
+        <div class="sort-select-wrapper">
+          <label for="SortBy-{{ section.id }}">Ordenar por:</label>
+          <select id="SortBy-{{ section.id }}">
+            <option value="manual">Destacados</option>
+            <option value="price-ascending">Precio: Menor a Mayor</option>
+            <option value="price-descending">Precio: Mayor a Menor</option>
+            <option value="title-ascending">Alfabetico: A-Z</option>
+            <option value="title-descending">Alfabetico: Z-A</option>
+            <option value="created-descending">Más nuevos</option>
+          </select>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="infinite-scroll-container">
+      {% if collection != blank and collection.products_count > 0 %}
+        
+        {% paginate collection.products by products_per_page %}
+          
+          <div class="products-grid-infinite" id="InfiniteGrid-{{ section.id }}" data-base-url="{{ collection.url }}">
+            {% for product in collection.products %}
+              <div class="product-card-item" data-title="{{ product.title | downcase }}">
+                <a href="{{ product.url }}" class="product-card-link">
+                  <div class="product-card-image-wrapper">
+                    {% if product.featured_media != blank %}
+                      <img 
+                        src="{{ product.featured_media | image_url: width: 533 }}" 
+                        alt="{{ product.featured_media.alt | escape }}"
+                        loading="lazy"
+                        width="100%"
+                        height="auto"
+                        class="product-card-img"
+                      >
+                    {% else %}
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {% endif %}
+                  </div>
+                  
+                  <div class="product-card-info">
+                    <h3 class="product-card-title">{{ product.title }}</h3>
+                    <div class="product-card-price">
+                      {% if product.compare_at_price > product.price %}
+                        <span class="price-sale">{{ product.price | money }}</span>
+                        <span class="price-compare">{{ product.compare_at_price | money }}</span>
+                      {% else %}
+                        <span class="price-regular">{{ product.price | money }}</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div id="NoResults-{{ section.id }}" class="no-results-message" style="display: none;">
+            <p>No se encontraron productos que coincidan con tu búsqueda.</p>
+          </div>
+
+          <div class="infinite-scroll-trigger-wrapper" id="TriggerWrapper-{{ section.id }}">
+            {% if paginate.next %}
+              <div class="infinite-scroll-trigger" data-next-url="{{ paginate.next.url }}">
+                <div class="spinner-loader"></div>
+              </div>
+            {% endif %}
+          </div>
+
+        {% endpaginate %}
+
+      {% else %}
+        {% comment %} Estado vacío en el editor de temas {% endcomment %}
+        <div class="products-grid-infinite">
+          {% for i in (1..products_per_page) %}
+            <div class="product-card-item placeholder">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+              <h3 class="product-card-title">Producto de Ejemplo #{{ i }}</h3>
+              <p class="product-card-price">{{ 1999 | money }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+{% comment %} Estilos CSS de la Sección {% endcomment %}
+<style>
+  .infinite-products-section {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .infinite-products-section .page-width {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .section-heading {
+    margin-bottom: 25px;
+  }
+  .section-heading.text-center { text-align: center; }
+  .section-heading.text-left { text-align: left; }
+  .section-heading.text-right { text-align: right; }
+
+  /* Barra de Controles (Buscador y Filtros) */
+  .infinite-scroll-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  @media screen and (min-width: 750px) {
+    .infinite-scroll-controls {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .search-input-wrapper {
+    position: relative;
+    flex-grow: 1;
+    max-width: 500px;
+  }
+  .search-input-wrapper input {
+    width: 100%;
+    padding: 10px 35px 10px 15px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  .clear-search-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .sort-select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sort-select-wrapper select {
+    padding: 10px 15px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    cursor: pointer;
+  }
+
+  /* Grid Responsivo */
+  .products-grid-infinite {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: {{ section.settings.gap }}px;
+    transition: opacity 0.2s ease;
+  }
+  .products-grid-infinite.is-loading {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  @media screen and (min-width: 750px) {
+    .products-grid-infinite {
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+    }
+  }
+
+  /* Mensaje No Resultados */
+  .no-results-message {
+    text-align: center;
+    padding: 60px 0;
+    font-size: 1.2rem;
+    color: #666;
+    width: 100%;
+  }
+
+  /* Tarjeta de Producto */
+  .product-card-item {
+    background: transparent;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+  }
+  .product-card-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    background: #f3f3f3;
+    aspect-ratio: 1 / 1;
+  }
+  .product-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .product-card-item:hover .product-card-img {
+    transform: scale(1.03);
+  }
+  .product-card-info {
+    padding: 12px 0;
+  }
+  .product-card-title {
+    font-size: 1.1rem;
+    margin: 0 0 8px 0;
+    font-weight: normal;
+  }
+  .product-card-price {
+    font-size: 1rem;
+    font-weight: bold;
+  }
+  .price-compare {
+    text-decoration: line-through;
+    color: #888;
+    margin-left: 8px;
+    font-weight: normal;
+    font-size: 0.9rem;
+  }
+  .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    background: #ececec;
+  }
+
+  /* Spinner Loader */
+  .infinite-scroll-trigger-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+    width: 100%;
+    min-height: 40px;
+  }
+  .spinner-loader {
+    width: 35px;
+    height: 35px;
+    border: 3px solid #e0e0e0;
+    border-top-color: #000000;
+    border-radius: 50%;
+    animation: spinInfinite 0.8s linear infinite;
+  }
+  @keyframes spinInfinite {
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+{% comment %} Lógica Javascript Avanzada (Filtros + Búsqueda en tiempo real + Scroll) {% endcomment %}
+{% comment %} Lógica Javascript Corregida (Buscador Nativo + Prevención de Bucles) {% endcomment %}
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const initAdvancedInfiniteScroll = () => {
+      const sectionId = "{{ section.id }}";
+      const gridContainer = document.getElementById(`InfiniteGrid-${sectionId}`);
+      const triggerWrapper = document.getElementById(`TriggerWrapper-${sectionId}`);
+      const searchInput = document.getElementById(`SearchInput-${sectionId}`);
+      const clearSearchBtn = document.getElementById(`ClearSearch-${sectionId}`);
+      const sortBySelect = document.getElementById(`SortBy-${sectionId}`);
+      const noResultsMsg = document.getElementById(`NoResults-${sectionId}`);
+
+      if (!gridContainer || !triggerWrapper) return;
+
+      const baseUrl = gridContainer.getAttribute('data-base-url');
+      let scrollObserver = null;
+      let searchTimeout = null;
+      let isFetching = false; // Flag crucial para evitar peticiones duplicadas consecutivas
+
+      // ---- 1. CONFIGURACIÓN DEL OBSERVER (SCROLL) ----
+      const setupObserver = () => {
+        if (scrollObserver) scrollObserver.disconnect();
+
+        const trigger = triggerWrapper.querySelector('.infinite-scroll-trigger');
+        if (!trigger) return;
+
+        scrollObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !isFetching) {
+              const nextUrl = trigger.getAttribute('data-next-url');
+              if (nextUrl) {
+                fetchMoreProducts(nextUrl);
+              }
+            }
+          });
+        }, { rootMargin: "200px", threshold: 0.1 });
+
+        scrollObserver.observe(triggerWrapper);
+      };
+
+      // ---- 2. CARGAR MÁS PRODUCTOS (APPEND) ----
+      const fetchMoreProducts = (url) => {
+        isFetching = true;
+        
+        fetch(url)
+          .then(response => response.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const nextDoc = parser.parseFromString(html, 'text/html');
+            
+            // Detectamos si estamos buscando o navegando la colección normal
+            const isSearching = searchInput.value.trim() !== "";
+            const gridSelector = isSearching ? '.products-grid-infinite' : `#InfiniteGrid-${sectionId}`;
+            const triggerSelector = isSearching ? '.infinite-scroll-trigger' : `#TriggerWrapper-${sectionId} .infinite-scroll-trigger`;
+            
+            const newProducts = nextDoc.querySelectorAll(`${gridSelector} .product-card-item`);
+            const nextTrigger = nextDoc.querySelector(triggerSelector);
+            
+            if (newProducts.length > 0) {
+              newProducts.forEach(product => {
+                // Evitamos duplicar elementos idénticos validando el enlace
+                const link = product.querySelector('a')?.getAttribute('href');
+                if (link && !gridContainer.querySelector(`a[href="${link}"]`)) {
+                  gridContainer.appendChild(product);
+                }
+              });
+              noResultsMsg.style.display = 'none';
+            }
+
+            // Actualizar trigger
+            if (nextTrigger && nextTrigger.getAttribute('data-next-url')) {
+              triggerWrapper.innerHTML = nextTrigger.outerHTML;
+            } else {
+              triggerWrapper.innerHTML = ''; // Fin de la paginación
+            }
+            
+            isFetching = false;
+            setupObserver();
+          })
+          .catch(err => {
+            console.error("Error en scroll progresivo:", err);
+            isFetching = false;
+            setupObserver();
+          });
+      };
+
+      // ---- 3. CONTROLADOR DE CAMBIOS (ORDEN O BÚSQUEDA NATIVA) ----
+      const updateGridContent = () => {
+        if (scrollObserver) scrollObserver.disconnect();
+        gridContainer.classList.add('is-loading');
+        triggerWrapper.innerHTML = '<div class="spinner-loader"></div>';
+        
+        const currentSort = sortBySelect.value;
+        const query = searchInput.value.trim();
+        
+        let fetchUrl = "";
+
+        if (query !== "") {
+          clearSearchBtn.style.display = 'block';
+          // Usamos el endpoint de búsqueda predictiva nativa filtrada por tipo de producto/colección si es necesario
+          fetchUrl = `/search?type=product&q=${encodeURIComponent(query)}&sort_by=${currentSort}&options[prefix]=last`;
+        } else {
+          clearSearchBtn.style.display = 'none';
+          fetchUrl = `${baseUrl}?sort_by=${currentSort}&page=1`;
+        }
+
+        fetch(fetchUrl)
+          .then(response => response.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const nextDoc = parser.parseFromString(html, 'text/html');
+            
+            // Si es búsqueda nativa de Shopify, puede cambiar la estructura devuelta, 
+            // extraemos las tarjetas de forma segura usando la clase común (.product-card-item)
+            const isSearching = query !== "";
+            const sourceGrid = isSearching ? nextDoc.querySelectorAll('.product-card-item') : nextDoc.querySelectorAll(`#InfiniteGrid-${sectionId} .product-card-item`);
+            const nextTrigger = nextDoc.querySelector(isSearching ? '.infinite-scroll-trigger' : `#TriggerWrapper-${sectionId} .infinite-scroll-trigger`);
+            
+            gridContainer.innerHTML = ''; // Limpiamos por completo el grid anterior
+            
+            if (sourceGrid.length > 0) {
+              sourceGrid.forEach(product => gridContainer.appendChild(product));
+              noResultsMsg.style.display = 'none';
+            } else {
+              noResultsMsg.style.display = 'block';
+            }
+
+            gridContainer.classList.remove('is-loading');
+
+            // Inyectamos el nuevo trigger controlado si existe
+            if (nextTrigger && nextTrigger.getAttribute('data-next-url')) {
+              triggerWrapper.innerHTML = nextTrigger.outerHTML;
+              setupObserver();
+            } else {
+              triggerWrapper.innerHTML = '';
+            }
+          })
+          .catch(err => {
+            console.error("Error actualizando catálogo:", err);
+            gridContainer.classList.remove('is-loading');
+          });
+      };
+
+      // ---- 4. EVENT LISTENERS CON DEBOUNCE ----
+      sortBySelect.addEventListener('change', updateGridContent);
+
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimeout);
+        // Espera 400ms a que el usuario termine de escribir para evitar peticiones basura
+        searchTimeout = setTimeout(() => {
+          updateGridContent();
+        }, 400);
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        updateGridContent();
+      });
+
+      // Inicialización inicial
+      setupObserver();
+    };
+
+    initAdvancedInfiniteScroll();
+
+    if (Shopify.designMode) {
+      document.addEventListener('shopify:section:load', function(event) {
+        if (event.detail.sectionId === '{{ section.id }}') {
+          initAdvancedInfiniteScroll();
+        }
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Filtros + Scroll Infinito",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título de la sección",
+      "default": "Catálogo Completo"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Alineación del título",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Derecha" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Seleccionar Colección"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Productos por lote de carga",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12,
+      "info": "Cantidad de productos que se renderizan inicialmente y por cada scroll."
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columnas en Escritorio",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Espacio entre productos (px)",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Esquema de color",
+      "default": "background-1"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado de la Sección"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Superior (px)",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Inferior (px)",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Filtros + Scroll Infinito"
+    }
+  ]
+}
+{% endschema %}
